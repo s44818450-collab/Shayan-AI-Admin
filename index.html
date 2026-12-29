@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shayan AI Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fc;color:#24324a;font-family:Tahoma,Arial}
+header{background:#fff;padding:20px;border-bottom:1px solid #e6eaf0}
+h1{font-size:23px;margin:0;color:#1769d2}
+header p{font-size:12px;color:#77849a}
+main{max-width:900px;margin:auto;padding:18px}
+.card{background:white;border:1px solid #e7ebf2;border-radius:17px;padding:18px;margin-bottom:15px;box-shadow:0 3px 12px #24324a08}
+h2{font-size:16px;margin-top:0}
+input,textarea,select{width:100%;padding:13px;border:1px solid #dce3ed;border-radius:10px;font:inherit;margin:7px 0 12px;background:#fff}
+textarea{height:130px;resize:vertical}
+button{border:0;background:#1769d2;color:white;padding:13px 18px;border-radius:10px;font:inherit;cursor:pointer}
+button.secondary{background:#eaf2ff;color:#1769d2}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+small{color:#7b8799}
+#status{padding:12px;background:#eff7ff;border-radius:10px;margin-top:12px;font-size:13px}
+footer{text-align:center;color:#8a94a5;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>Shayan AI Admin</h1>
+<p>پنل هوشمند مدیریت محتوای کانال بله</p>
+</header>
+<main>
+<section class="card">
+<h2>وضعیت پنل</h2>
+<p>پنل مدیریت محتوای شایان آماده است.</p>
+<small>اتصال به بله هنوز راه‌اندازی نشده است.</small>
+</section>
+
+<section class="card">
+<h2>✍️ آماده‌سازی پست</h2>
+<label>عنوان پست</label>
+<input id="title" placeholder="عنوان پست را بنویس">
+<label>متن پست</label>
+<textarea id="content" placeholder="متن پست خود را بنویس..."></textarea>
+<div class="actions">
+<button onclick="copyPost()">کپی متن پست</button>
+<button class="secondary" onclick="clearPost()">پاک کردن</button>
+</div>
+<div id="status">هنوز پستی آماده نشده است.</div>
+</section>
+
+<section class="card">
+<h2>🖼️ انتخاب تصویر</h2>
+<input type="file" id="photo" accept="image/*">
+<small>انتخاب تصویر برای آماده‌سازی پست</small>
+</section>
+
+<section class="card">
+<h2>⏰ برنامه انتشار</h2>
+<label>تاریخ و ساعت موردنظر</label>
+<input type="datetime-local" id="publishTime">
+<button onclick="saveSchedule()">ذخیره برنامه</button>
+<div id="scheduleStatus"></div>
+</section>
+
+<section class="card">
+<h2>📋 ابزارهای مدیریت محتوا</h2>
+<div class="actions">
+<button class="secondary" onclick="makeCaption()">ساخت قالب کپشن</button>
+<button class="secondary" onclick="makeAd()">قالب تبلیغاتی</button>
+</div>
+</section>
+</main>
+<footer>Shayan AI Admin © 2026</footer>
+<script>
+function copyPost(){
+let t=document.getElementById('title').value;
+let c=document.getElementById('content').value;
+if(!t&&!c){alert('ابتدا متن پست را بنویس');return}
+navigator.clipboard.writeText((t?t+'\n\n':'')+c)
+.then(()=>document.getElementById('status').innerText='متن کپی شد.')
+.catch(()=>document.getElementById('status').innerText='امکان کپی خودکار وجود ندارد.');
+}
+function clearPost(){
+document.getElementById('title').value='';
+document.getElementById('content').value='';
+document.getElementById('status').innerText='پاک شد.';
+}
+function saveSchedule(){
+let v=document.getElementById('publishTime').value;
+document.getElementById('scheduleStatus').innerText=
+v?'زمان انتخاب شد: '+v+' — برای انتشار خودکار باید اتصال سرور فعال شود.':'لطفاً زمان را انتخاب کن.';
+}
+function makeCaption(){
+document.getElementById('content').value='✨ عنوان جذاب پست\n\nمتن اصلی پیام را اینجا بنویسید.\n\n📌 برای اطلاعات بیشتر با ما همراه باشید.';
+}
+function makeAd(){
+document.getElementById('content').value='📢 اطلاعیه ویژه\n\nموضوع تبلیغ را اینجا وارد کنید.\n\nبرای اطلاعات بیشتر پیام دهید.';
+}
+</script>
+</body>
+</html>
